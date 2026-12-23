@@ -1,0 +1,69 @@
+{
+ "out_dir": ".",
+ "name": "RacketNxEventTap",
+ "guid": "dev.chris.eventforge.racket_nx",
+ "variant": "LhNative",
+ "game": "racket_nx",
+ "unity": "mono",
+ "active_game": "pc-RacketNx",
+ "managed_dir": "$(GameDir)/RacketNx_Data/Managed",
+ "events": [
+  {
+   "index": 0,
+   "id": "RacketHaptic.onRacketExplode",
+   "category": "impact",
+   "score": 0.88
+  },
+  {
+   "index": 1,
+   "id": "Ball.respawn(bool)",
+   "category": "progression",
+   "score": 0.75
+  },
+  {
+   "index": 2,
+   "id": "Ball.PlayWallHitSound",
+   "category": "damage",
+   "score": 0.74
+  },
+  {
+   "index": 3,
+   "id": "ComboCounter.BallHitBonus",
+   "category": "damage",
+   "score": 0.66
+  },
+  {
+   "index": 4,
+   "id": "ComboCounter.BallHitPowerup",
+   "category": "damage",
+   "score": 0.66
+  },
+  {
+   "index": 5,
+   "id": "ComboCounter.BallHitRacket",
+   "category": "damage",
+   "score": 0.66
+  },
+  {
+   "index": 6,
+   "id": "ComboCounter.PlayerMissedHit",
+   "category": "damage",
+   "score": 0.66
+  }
+ ],
+ "player": null,
+ "runtime_files": [
+  "Evt.cs",
+  "Expr.cs",
+  "JsonShim.cs",
+  "LhClient.cs",
+  "Mapping.cs",
+  "NativeMapping.cs",
+  "NativeSink.cs",
+  "Protocol.cs",
+  "Runtime.cs",
+  "Sink.cs"
+ ],
+ "build": "dotnet build RacketNxEventTap.csproj -c Release -p:Variant=LhNative",
+ "dll": "dist/LhNative/RacketNxEventTap.dll"
+}

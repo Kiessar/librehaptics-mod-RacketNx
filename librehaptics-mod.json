@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 3,
+  "id": "pc-RacketNx",
+  "name": "Racket: Nx",
+  "version": "0.1.0-beta",
+  "author": "Kiessar",
+  "description": "Clean-room LibreHaptics haptics for Racket: Nx (Steam appid 428080, Unity Mono). EventForge-generated BepInEx plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + SHM). 7 hooks, 7 LHFX rules, 7 effect tags: Ball hit by racket, Racket explode / charged hit, Ball hits wall, Bonus target hit, Powerup target hit, Missed hit, Ball respawn",
+  "protocols": [
+    "LH Native"
+  ],
+  "categories": [
+    "pcvr"
+  ],
+  "targets": {
+    "pcvr": {
+      "steamAppId": 428080,
+      "steamFolderName": "Racket",
+      "executableNames": [
+        "RacketNx.exe"
+      ],
+      "protonSupport": "proton",
+      "installPathHints": [
+        "steamapps/common/Racket"
+      ],
+      "releaseUrl": "https://github.com/Kiessar/librehaptics-mod-RacketNx/releases",
+      "modLoader": "bepinex",
+      "note": "EventForge BepInEx 5 (Mono) plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + Windows SHM ring; SendSetActiveGame at startup; FNV-1a effect_hash per effect tag so .lhfxpack overrides work). 7 hooks, 7 LHFX rules. Requires BepInEx 5.4.x x64 already installed in the game folder; the zip carries only RacketNxEventTap.dll, dropped into BepInEx/plugins. Transport.Host/Port/UseSharedMemory/ActiveGame and the mapping path live in BepInEx/config/dev.chris.eventforge.racket_nx.cfg.",
+      "detection": {
+        "matchMode": "all",
+        "versionSource": "auto",
+        "rules": [
+          {
+            "type": "file",
+            "path": "BepInEx/plugins",
+            "fileName": "RacketNxEventTap.dll"
+          }
+        ]
+      },
+      "install": {
+        "steps": [
+          {
+            "kind": "mod_zip",
+            "fileName": "RacketNxEventTap-0.1.0-beta.zip",
+            "assetPattern": "RacketNxEventTap-*.zip",
+            "targetPath": "BepInEx/plugins",
+            "writeVersionMarker": false,
+            "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-RacketNx/releases/download/v0.1.0-beta/RacketNxEventTap-0.1.0-beta.zip",
+            "sha256": "5dbd3ea1a2916ae1b72425dc6e7b13d1bed40b7111ea14fcda114297896f76a3",
+            "version": "0.1.0-beta"
+          }
+        ]
+      },
+      "uninstall": {
+        "uninstallApk": false,
+        "removeLocalPack": true,
+        "deleteTrackedFiles": true,
+        "deleteFiles": [
+          {
+            "path": "BepInEx/plugins",
+            "fileName": "RacketNxEventTap.dll"
+          }
+        ],
+        "deleteFolders": [
+          "BepInEx/config/EventForge/RacketNxEventTap"
+        ]
+      }
+    }
+  }
+}
